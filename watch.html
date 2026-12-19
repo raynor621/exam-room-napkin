@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="While You Wait">
+<meta name="theme-color" content="#fbf9f3">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/wait-touch-icon.png">
+<link rel="icon" type="image/png" href="/wait-touch-icon.png">
+<title>Dr. Raynor explains · While You Wait</title>
+<!--
+  Talk videos (v0.96, 12/19/2026): Dr. Raynor's own clinic talk on camera, cut with his animations, for a patient who
+  already knows the diagnosis to watch before he walks in. Served at /watch/<slug>.
+
+  Two ways in, one page:
+  - The kiosk tablet (While You Wait on the home screen, or opened from the /learn picker): staff open the topic's
+    video tile and tap play. While it plays nothing resets. When it ends, the page shows "Dr. Raynor will be in
+    shortly" with a QR code to watch it again at home, and goes back to the topic picker after 2 minutes. Left
+    paused or never started, it goes back after 3 minutes.
+  - At home (the QR code on the video's end card and on this page's end screen, or a link from the office): the same
+    video, then links to the matching walkthroughs.
+
+  To add a video: one entry in VIDEOS (the YouTube id of the UNLISTED or public upload, the title, the length, the
+  end-screen links), a tile in index.html's TALKS list (tools/apply_v096.py shows the shape), then make_explore.py.
+  The QR code burned into a video's end card points at /watch/<slug>, never at YouTube, so a re-upload only changes
+  the id here.
+-->
+<style>
+:root {
+  --paper: #fbf9f3; --paper-2: #f2eee3; --ink: #1e2a44; --ink-soft: #5b6478; --ink-faint: #9aa3b8; --navy: #14325c; --line: #d9d3c3;
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1b2230; --paper-2: #232c3d; --ink: #eaeef7; --ink-soft: #a9b3c7; --ink-faint: #6e788e; --navy: #9cc4ee; --line: #36415a; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.35;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+button, a.btn { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #4f8fc9; outline-offset: 2px; }
+.page { min-height: 100%; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
+.bar { display: flex; align-items: center; gap: 12px; min-height: 52px; }
+.bar h1 { flex: 1; margin: 0; font-size: 22px; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.bar .len { color: var(--ink-soft); font-size: 15px; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 18px; border: 2px solid var(--ink);
+  border-radius: 999px; background: var(--paper-2); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px 0; min-height: 0; }
+/* the player: as large as fits, always 16:9 */
+.frame { width: min(100%, calc((100vh - 150px) * 16 / 9)); width: min(100%, calc((100dvh - 150px) * 16 / 9)); aspect-ratio: 16 / 9; background: #0d1626;
+  border-radius: 14px; overflow: hidden; box-shadow: 0 10px 30px rgba(20, 30, 60, .18); position: relative; }
+.frame iframe, .frame > div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.hint { color: var(--ink-soft); font-size: 15px; text-align: center; min-height: 1.4em; }
+.msg { color: #e9eef7; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-size: 18px; }
+/* the end screen */
+.end { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; padding: 10px 0; }
+html.ended .end { display: flex; }
+html.ended .stage { display: none; }
+.end h2 { margin: 0; font-size: 30px; line-height: 1.15; text-wrap: balance; }
+.end p { margin: 0; color: var(--ink-soft); max-width: 34em; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.home { display: flex; align-items: center; gap: 18px; text-align: left; border: 2px solid var(--line); border-radius: 18px; padding: 14px 18px; background: var(--paper-2); }
+.home .qr { background: #fff; padding: 10px; border-radius: 10px; line-height: 0; }
+.home b { display: block; font-size: 19px; }
+.home small { color: var(--ink-soft); font-size: 15px; }
+.more { display: grid; gap: 10px; width: min(100%, 560px); }
+.more a { display: block; text-align: left; padding: 14px 18px; border: 2px solid var(--line); border-radius: 16px; background: var(--paper-2); color: inherit; text-decoration: none; }
+.more a b { display: block; }
+.more a small { color: var(--ink-soft); }
+html.kiosk .h-only, html:not(.kiosk) .k-only { display: none !important; }
+.foot { color: var(--ink-faint); font-size: 13px; text-align: center; padding-top: 6px; }
+@media (max-width: 600px) { .bar h1 { font-size: 18px; } .end h2 { font-size: 24px; } .home { flex-direction: column; text-align: center; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <a class="btn js-topics" href="/learn" aria-label="Back to topics">&#8249; <span class="k-only">Topics</span><span class="h-only">More topics</span></a>
+    <h1 class="js-title">Dr. Raynor explains</h1>
+    <span class="len js-len"></span>
+  </div>
+  <div class="stage">
+    <div class="frame"><div id="player" class="msg">Loading the video&hellip;</div></div>
+    <div class="hint js-hint">Tap the play button to start. Sound on.</div>
+  </div>
+  <div class="end" aria-live="polite">
+    <h2 class="k-only">Dr. Raynor will be in shortly.</h2>
+    <h2 class="h-only js-end-title">Thanks for watching.</h2>
+    <p class="k-only">Write down any questions you have for him. You can also look through the other topics while you wait.</p>
+    <div class="home k-only">
+      <div class="qr js-qr" role="img" aria-label="QR code to watch this video again at home"></div>
+      <div><b>Watch this again at home</b><small>Point your phone camera at the square.</small></div>
+    </div>
+    <div class="more h-only js-more"></div>
+    <div class="row">
+      <button class="btn js-again" type="button">Watch again</button>
+      <a class="btn solid k-only" href="/learn">Other topics</a>
+    </div>
+  </div>
+  <div class="foot">M. Brett Raynor, M.D. &middot; Texas Orthopaedic Associates, a Division of OrthoLoneStar &middot; (214) 265-3211<br>This video is general education and does not replace a visit with your doctor.</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* ---------- the videos ---------- */
+  const VIDEOS = {
+    'rotator-cuff': {
+      id: 'zCzznNODCA4',
+      title: 'Rotator cuff tears, explained by Dr. Raynor',
+      len: 'About 7 minutes',
+      more: [
+        ['/learn/shoulder', 'Shoulder pain and the rotator cuff', 'the step-by-step walkthrough with drawings'],
+        ['/learn/shoulder-mri', 'Your Shoulder MRI Explained', 'reading the report: partial and full-thickness tears'],
+        ['/recovery/rotator-cuff', 'Recovery after rotator cuff repair', 'sling, motion, then strength'],
+        ['https://www.brettraynormd.com', 'brettraynormd.com', 'appointments and more about Dr. Raynor']
+      ]
+    }
+  };
+  const $ = (s, r) => (r || document).querySelector(s);
+  const root = document.documentElement;
+  const qs = new URLSearchParams(location.search);
+  const slug = (location.pathname.match(/^\/watch\/([a-z0-9-]+)/) || [])[1] || qs.get('v') || '';
+  const V = VIDEOS[slug];
+
+  /* ---------- kiosk or home ----------
+     Kiosk = the While You Wait home-screen app, or a visit that came from the topic picker. ?home forces the home
+     view and ?kiosk the kiosk view (for testing). */
+  let kiosk = false;
+  try { kiosk = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches; } catch (e) {}
+  try { const r = new URL(document.referrer); if (r.origin === location.origin && /^\/(learn|explore)(\/|$)/.test(r.pathname)) kiosk = true; } catch (e) {}
+  try { if (sessionStorage.getItem('wyw-kiosk') === '1') kiosk = true; } catch (e) {}
+  if (qs.has('kiosk')) kiosk = true;
+  if (qs.has('home')) kiosk = false;
+  try { if (kiosk) sessionStorage.setItem('wyw-kiosk', '1'); } catch (e) {}
+  root.classList.toggle('kiosk', kiosk);
+
+  if (!V) {
+    $('#player').textContent = 'That video was not found.';
+    $('.js-hint').textContent = '';
+    return;
+  }
+  document.title = V.title + ' · While You Wait';
+  $('.js-title').textContent = V.title;
+  $('.js-len').textContent = V.len || '';
+  const more = $('.js-more');
+  (V.more || []).forEach(([href, name, sub]) => {
+    const a = document.createElement('a'); a.href = href; if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    const b = document.createElement('b'); b.textContent = name; const s = document.createElement('small'); s.textContent = sub;
+    a.appendChild(b); a.appendChild(s); more.appendChild(a);
+  });
+  try { new QRCode($('.js-qr'), { text: location.origin + '/watch/' + slug, width: 150, height: 150, colorDark: '#14325c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
+  catch (e) { const h = $('.home'); if (h) h.style.display = 'none'; }
+
+  /* ---------- going back by itself (the kiosk only) ---------- */
+  const IDLE_MS = 180000, END_MS = 120000;
+  let timer = 0, state = 'idle';            /* idle | playing | paused | ended */
+  function arm() {
+    clearTimeout(timer);
+    if (!kiosk || state === 'playing') return;
+    timer = setTimeout(() => { location.href = '/learn'; }, state === 'ended' ? END_MS : IDLE_MS);
+  }
+  ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, arm, true));
+
+  /* ---------- keep the screen awake while it plays (a playing video usually does this already) ---------- */
+  let lock = null;
+  async function awake(on) {
+    try {
+      if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if (!on && lock) { await lock.release(); lock = null; }
+    } catch (e) { lock = null; }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state === 'playing') awake(true); });
+
+  /* ---------- the player ---------- */
+  let player = null;
+  function setState(s) {
+    state = s;
+    root.classList.toggle('ended', s === 'ended');
+    $('.js-hint').textContent = s === 'playing' ? '' : s === 'paused' ? 'Paused. Tap the video to keep going.' : 'Tap the play button to start. Sound on.';
+    awake(s === 'playing');
+    arm();
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('player', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: V.id,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1, fs: 0, iv_load_policy: 3, origin: location.origin },
+      events: {
+        onStateChange: (e) => {
+          if (e.data === 1 || e.data === 3) setState('playing');       /* playing, buffering */
+          else if (e.data === 2) setState('paused');
+          else if (e.data === 0) setState('ended');
+        },
+        onError: () => { $('.js-hint').textContent = 'The video could not be played. Please ask the front desk for help.'; }
+      }
+    });
+  };
+  $('.js-again').addEventListener('click', () => {
+    setState('idle');
+    try { player.seekTo(0, true); player.playVideo(); } catch (e) {}
+  });
+  const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = () => { $('#player').textContent = 'This video needs an internet connection.'; $('.js-hint').textContent = ''; };
+  document.head.appendChild(tag);
+  window.__talk = { player: () => player, state: () => state, test: setState };
+  arm();
+})();
+</script>
+</body>
+</html>

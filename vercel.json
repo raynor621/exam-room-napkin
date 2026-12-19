@@ -101,6 +101,14 @@
       "destination": "/shoulder-mri.html"
     },
     {
+      "source": "/watch",
+      "destination": "/watch.html"
+    },
+    {
+      "source": "/watch/:slug",
+      "destination": "/watch.html"
+    },
+    {
       "source": "/explore",
       "destination": "/explore.html"
     },

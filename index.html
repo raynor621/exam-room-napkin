@@ -8345,6 +8345,13 @@ three/build/three.module.js:
       if (src && $('svg', src)) a.appendChild($('svg', src).cloneNode(true));
       const b = document.createElement('b'); b.textContent = 'Your Shoulder MRI Explained'; const sm = document.createElement('small'); sm.textContent = 'reading the report: partial and full-thickness tears';
       a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }
+    /* Talk videos (v0.96): his clinic talk on camera, on its own page (watch.html at /watch/<slug>). One tile each; the staff start it for a patient who already knows the diagnosis */
+    { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video']];
+      TALKS.forEach(([slug, name, sub]) => {
+        const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'talk-' + slug; a.href = '/watch/' + slug; a.style.color = 'inherit'; a.style.textDecoration = 'none';
+        a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="16" width="92" height="68" rx="12" fill="var(--bone)" stroke="var(--ink)" stroke-width="4"/><path d="M50 34 L50 66 L78 50 Z" fill="var(--ink)"/></svg>');
+        const b = document.createElement('b'); b.textContent = name; const sm = document.createElement('small'); sm.textContent = sub;
+        a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }); }
     /* Recovery roadmaps (v0.36) live on their own page; the picker tile opens the chooser (v0.42: ACL, meniscus repair, rotator cuff repair) */
     { const src = $('.tile[data-go="knee"]', views.home); const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'recovery';
       a.href = '/recovery'; a.style.color = 'inherit'; a.style.textDecoration = 'none';
@@ -8371,7 +8378,7 @@ three/build/three.module.js:
       const GROUPS = [
         { key: 'knee', name: 'Knee', sub: 'pain, meniscus and ACL tears, kneecap dislocation, arthritis', icon: 'knee', items: ['knee', 'meniscus', 'acl', 'kneecap', 'arthritis'] },
         { key: 'hip', name: 'Hip', sub: 'hip and groin pain, the labrum', icon: 'hip', items: ['hip'] },
-        { key: 'shoulder', name: 'Shoulder', sub: 'pain, rotator cuff, MRI, dislocations', icon: 'shoulder', items: ['shoulder', 'instability', 'shoulder-mri'] },
+        { key: 'shoulder', name: 'Shoulder', sub: 'pain, rotator cuff, MRI, dislocations', icon: 'shoulder', items: ['shoulder', 'instability', 'shoulder-mri', 'talk-rotator-cuff'] },
         { key: 'postop', name: 'Post-op', sub: 'recovery after surgery', icon: null, items: ROADMAPS.map(r => 'road-' + r[0]) }];
       const RENAME = { acl: 'ACL tear' };
       const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
