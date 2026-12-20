@@ -466,6 +466,11 @@
   .pt-crumb { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 6px; }
   .pt-crumb[hidden] { display: none; }
   .pt-crumb .pt-btn { flex: 0 0 auto; min-height: 48px; padding: 6px 18px; font-size: 17px; }
+  /* v0.98: the staff button under the categories (his talk videos, started by the team) */
+  .pt-staff { display: flex; justify-content: center; margin: 16px 0 0; }
+  .pt-staff[hidden] { display: none; }
+  .pt-staff .pt-btn { min-height: 44px; padding: 6px 20px; font-size: 15px; font-weight: 600; border-width: 1.5px; border-color: color-mix(in srgb, var(--navy) 45%, transparent); background: transparent; color: var(--ink-soft); }
+  .pt-picker:has(.js-pt-tiles[data-level="staff"]) .pt-lead { display: none; }   /* the patient welcome does not belong on the staff screen */
   .pt-picker .tile.cat b { font-size: 28px; }
   html.explore.pt-phone .pt-picker .tile.cat b, .pt-phone .pt-picker .tile.cat b { font-size: 20px; }
   .pt-fine .ptlink { font-size: 14px; padding: 0 0 0 6px; }
@@ -2309,6 +2314,7 @@
     <p class="pt-lead e-only">Hi, I’m Dr. Raynor. Pick a topic, and I’ll walk you through it the way I explain it in the exam room, with the same drawings.</p>
     <div class="pt-crumb js-pt-crumb" hidden><button class="pt-btn js-pt-up">◀ Main menu</button></div>
     <div class="tiles js-pt-tiles"></div>
+    <div class="pt-staff js-pt-staff k-only"><button class="pt-btn js-pt-staffbtn" type="button">Staff: start a video for this patient</button></div>
     <p class="pt-fine">General education, not a diagnosis. Nothing you tap is saved.</p>
     <div class="pt-brand js-pt-brand"></div>
   </section>
@@ -8345,7 +8351,7 @@ three/build/three.module.js:
       if (src && $('svg', src)) a.appendChild($('svg', src).cloneNode(true));
       const b = document.createElement('b'); b.textContent = 'Your Shoulder MRI Explained'; const sm = document.createElement('small'); sm.textContent = 'reading the report: partial and full-thickness tears';
       a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }
-    /* Talk videos (v0.96): his clinic talk on camera, on its own page (watch.html at /watch/<slug>). One tile each; the staff start it for a patient who already knows the diagnosis */
+    /* Talk videos (v0.96): his clinic talk on camera, on its own page (watch.html at /watch/<slug>). One tile each; the staff start it for a patient who already knows the diagnosis. v0.98: the tiles sit behind the staff button on the main screen, not in the Knee and Shoulder groups */
     { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video'], ['acl', 'ACL tears and surgery', 'explained by Dr. Raynor: a 12-minute video']];
       TALKS.forEach(([slug, name, sub]) => {
         const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'talk-' + slug; a.href = '/watch/' + slug; a.style.color = 'inherit'; a.style.textDecoration = 'none';
@@ -8376,10 +8382,13 @@ three/build/three.module.js:
         ['biceps-tenodesis', 'Shoulder scope and biceps tenodesis', 'without a rotator cuff repair', 'shoulder'],
         ['shoulder-instability', 'Shoulder stabilization', 'labral repair after a dislocation', 'instab']];
       const GROUPS = [
-        { key: 'knee', name: 'Knee', sub: 'pain, meniscus and ACL tears, kneecap dislocation, arthritis', icon: 'knee', items: ['knee', 'meniscus', 'acl', 'kneecap', 'arthritis', 'talk-acl'] },
+        { key: 'knee', name: 'Knee', sub: 'pain, meniscus and ACL tears, kneecap dislocation, arthritis', icon: 'knee', items: ['knee', 'meniscus', 'acl', 'kneecap', 'arthritis'] },
         { key: 'hip', name: 'Hip', sub: 'hip and groin pain, the labrum', icon: 'hip', items: ['hip'] },
-        { key: 'shoulder', name: 'Shoulder', sub: 'pain, rotator cuff, MRI, dislocations', icon: 'shoulder', items: ['shoulder', 'instability', 'shoulder-mri', 'talk-rotator-cuff'] },
+        { key: 'shoulder', name: 'Shoulder', sub: 'pain, rotator cuff, MRI, dislocations', icon: 'shoulder', items: ['shoulder', 'instability', 'shoulder-mri'] },
         { key: 'postop', name: 'Post-op', sub: 'recovery after surgery', icon: null, items: ROADMAPS.map(r => 'road-' + r[0]) }];
+      /* v0.98: the talk videos are not in the click-through; the staff button on the main screen opens them */
+      const STAFF = { key: 'staff', name: 'Videos from Dr. Raynor', items: ['talk-rotator-cuff', 'talk-acl'] };
+      const staffRow = $('.js-pt-staff', views.explore); let staffTimer = 0;
       const RENAME = { acl: 'ACL tear' };
       const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
       const label = (t, name, sub) => { const b = document.createElement('b'); b.textContent = name; const sm = document.createElement('small'); sm.textContent = sub; t.appendChild(b); t.appendChild(sm); };
@@ -8407,6 +8416,7 @@ three/build/three.module.js:
       function top() {
         $$(':scope > .tile', tiles).forEach(t => { t.hidden = !t.dataset.cat; });
         crumb.hidden = true; tiles.dataset.level = 'top';
+        clearTimeout(staffTimer); if (staffRow) staffRow.hidden = false;
         if (topH !== null) { h1.textContent = topH; topH = null; }
       }
       function show2(g) {
@@ -8415,10 +8425,13 @@ three/build/three.module.js:
         $$(':scope > .tile', tiles).forEach(t => { t.hidden = t.dataset.cat !== undefined || !order.includes(t.dataset.pt); });
         order.forEach(k => { const t = $(`.tile[data-pt="${k}"]`, tiles); if (t) tiles.appendChild(t); });   /* in the group's order */
         crumb.hidden = false; tiles.dataset.level = g.key;
+        clearTimeout(staffTimer); if (staffRow) staffRow.hidden = true;
+        if (g.key === 'staff') staffTimer = setTimeout(() => { if (tiles.dataset.level === 'staff') top(); }, 180000);   /* left open: back to the main screen */
         h1.textContent = g.key === 'postop' ? 'Recovery after surgery' : g.name;
         views.explore.scrollTop = 0;
       }
       $('.js-pt-up', crumb).addEventListener('click', () => { top(); if (typeof idle === 'function') idle(); });
+      if (staffRow) $('.js-pt-staffbtn', staffRow).addEventListener('click', () => { show2(STAFF); if (typeof idle === 'function') idle(); });
       top();
       return { top };
     })();
