@@ -77,6 +77,24 @@ html.ended .end { display: flex; }
 html.ended .stage { display: none; }
 .end h2 { margin: 0; font-size: 30px; line-height: 1.15; text-wrap: balance; }
 .end p { margin: 0; color: var(--ink-soft); max-width: 34em; }
+.end-body { display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+.side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* v1.03: the tap questions (kiosk only): what he reads when he walks in. Nothing is stored or sent */
+.ask { width: min(100%, 660px); text-align: left; border: 2px solid var(--line); border-radius: 18px; padding: 16px 18px; background: var(--paper-2); }
+.ask[hidden] { display: none; }
+.ask .ask-lead { color: var(--ink); font-weight: 600; margin-bottom: 10px; max-width: none; }
+.ask .q { margin-top: 12px; }
+.ask .q b { display: block; font-size: 18px; margin-bottom: 8px; }
+.ask .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask .opt { min-height: 46px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper); font-weight: 600; cursor: pointer; }
+.ask .opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.ask .ask-note { margin-top: 12px; font-size: 15px; max-width: none; }
+@media (min-width: 900px) {
+  html.kiosk .end-body.two { flex-direction: row; align-items: center; justify-content: center; gap: 30px; }
+  html.kiosk .end-body.two .ask { flex: 1 1 0; max-width: 640px; }
+  html.kiosk .end-body.two .side { flex: 0 0 300px; text-align: center; }
+  html.kiosk .end-body.two .home { flex-direction: column; text-align: center; gap: 10px; }
+}
 .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .home { display: flex; align-items: center; gap: 18px; text-align: left; border: 2px solid var(--line); border-radius: 18px; padding: 14px 18px; background: var(--paper-2); }
 .home .qr { background: #fff; padding: 10px; border-radius: 10px; line-height: 0; }
@@ -113,15 +131,24 @@ html.kiosk .h-only, html:not(.kiosk) .k-only { display: none !important; }
   <div class="end" aria-live="polite">
     <h2 class="k-only">Dr. Raynor will be in shortly.</h2>
     <h2 class="h-only js-end-title">Thanks for watching.</h2>
-    <p class="k-only">Write down any questions you have for him. You can also look through the other topics while you wait.</p>
-    <div class="home k-only">
-      <div class="qr js-qr" role="img" aria-label="QR code to watch this video again at home"></div>
-      <div><b>Watch this again at home</b><small>Point your phone camera at the square.</small></div>
-    </div>
-    <div class="more h-only js-more"></div>
-    <div class="row">
-      <button class="btn js-again" type="button">Watch again</button>
-      <a class="btn solid k-only" href="/learn">Other topics</a>
+    <div class="end-body js-end-body">
+      <div class="ask k-only js-ask" hidden>
+        <p class="ask-lead">Three quick taps so he can start with what matters to you. Nothing you tap is saved.</p>
+        <div class="js-qs"></div>
+        <p class="ask-note js-ask-note" hidden>Leave this screen up and he will see your answers when he comes in.</p>
+      </div>
+      <div class="side">
+        <p class="k-only">Write down any questions you have for him. You can also look through the other topics while you wait.</p>
+        <div class="home k-only">
+          <div class="qr js-qr" role="img" aria-label="QR code to watch this video again at home"></div>
+          <div><b>Watch this again at home</b><small>Point your phone camera at the square.</small></div>
+        </div>
+        <div class="more h-only js-more"></div>
+        <div class="row">
+          <button class="btn js-again" type="button">Watch again</button>
+          <a class="btn solid k-only" href="/learn">Other topics</a>
+        </div>
+      </div>
     </div>
   </div>
   <div class="foot">M. Brett Raynor, M.D. &middot; Texas Orthopaedic Associates, a Division of OrthoLoneStar &middot; (214) 265-3211<br>This video is general education and does not replace a visit with your doctor.</div>
@@ -136,6 +163,12 @@ html.kiosk .h-only, html:not(.kiosk) .k-only { display: none !important; }
       id: 'zCzznNODCA4',
       title: 'Rotator cuff tears, explained by Dr. Raynor',
       len: 'About 7 minutes',
+      /* v1.03: shown on the kiosk when the video ends; one answer each; never stored or sent */
+      ask: [
+        ['How did it start?', ['A fall or an injury', 'It came on over time', 'Not sure']],
+        ['What do you most want to get back to?', ['Sleeping through the night', 'Reaching overhead', 'Lifting and carrying', 'Sports or exercise', 'My work']],
+        ['Where are you leaning?', ['Avoiding surgery if I can', 'Getting it fixed', 'Not sure yet']]
+      ],
       more: [
         ['/learn/shoulder', 'Shoulder pain and the rotator cuff', 'the step-by-step walkthrough with drawings'],
         ['/learn/shoulder-mri', 'Your Shoulder MRI Explained', 'reading the report: partial and full-thickness tears'],
@@ -187,16 +220,44 @@ html.kiosk .h-only, html:not(.kiosk) .k-only { display: none !important; }
     const b = document.createElement('b'); b.textContent = name; const s = document.createElement('small'); s.textContent = sub;
     a.appendChild(b); a.appendChild(s); more.appendChild(a);
   });
+  /* v1.03 the tap questions: kept in this page's memory only (no storage, no network), gone when the page goes away */
+  let answered = 0;
+  if (kiosk && V.ask && V.ask.length) {
+    const box = $('.js-qs');
+    V.ask.forEach(([q, opts]) => {
+      const wrap = document.createElement('div'); wrap.className = 'q';
+      const b = document.createElement('b'); b.textContent = q; wrap.appendChild(b);
+      const row = document.createElement('div'); row.className = 'opts'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', q);
+      opts.forEach((o) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'opt'; btn.textContent = o; btn.setAttribute('aria-pressed', 'false');
+        btn.addEventListener('click', () => {
+          const on = btn.getAttribute('aria-pressed') === 'true';
+          row.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          if (!on) btn.setAttribute('aria-pressed', 'true');
+          answered = document.querySelectorAll('.ask .opt[aria-pressed="true"]').length;
+          $('.js-ask-note').hidden = !answered;
+          arm();
+        });
+        row.appendChild(btn);
+      });
+      wrap.appendChild(row); box.appendChild(wrap);
+    });
+    $('.js-ask').hidden = false; $('.js-end-body').classList.add('two');
+  }
+  function clearAnswers() {
+    document.querySelectorAll('.ask .opt').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+    answered = 0; const n = $('.js-ask-note'); if (n) n.hidden = true;
+  }
   try { new QRCode($('.js-qr'), { text: location.origin + '/watch/' + slug, width: 150, height: 150, colorDark: '#14325c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); }
   catch (e) { const h = $('.home'); if (h) h.style.display = 'none'; }
 
   /* ---------- going back by itself (the kiosk only) ---------- */
-  const IDLE_MS = 180000, END_MS = 120000;
+  const IDLE_MS = 180000, END_MS = 120000, ANSWERED_MS = 1200000;   /* v1.03: answers wait 20 minutes for him, then the tablet goes back */
   let timer = 0, state = 'idle';            /* idle | playing | paused | ended */
   function arm() {
     clearTimeout(timer);
     if (!kiosk || state === 'playing') return;
-    timer = setTimeout(() => { location.href = '/learn'; }, state === 'ended' ? END_MS : IDLE_MS);
+    timer = setTimeout(() => { location.href = '/learn'; }, state === 'ended' ? (answered ? ANSWERED_MS : END_MS) : IDLE_MS);
   }
   ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, arm, true));
 
@@ -279,6 +340,7 @@ html.kiosk .h-only, html:not(.kiosk) .k-only { display: none !important; }
     });
   };
   $('.js-again').addEventListener('click', () => {
+    clearAnswers();
     setState('idle');
     try { player.seekTo(0, true); player.playVideo(); } catch (e) {}
   });
