@@ -8352,7 +8352,7 @@ three/build/three.module.js:
       const b = document.createElement('b'); b.textContent = 'Your Shoulder MRI Explained'; const sm = document.createElement('small'); sm.textContent = 'reading the report: partial and full-thickness tears';
       a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }
     /* Talk videos (v0.96): his clinic talk on camera, on its own page (watch.html at /watch/<slug>). One tile each; the staff start it for a patient who already knows the diagnosis. v0.98: the tiles sit behind the staff button on the main screen, not in the Knee and Shoulder groups */
-    { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video'], ['acl', 'ACL tears and surgery', 'explained by Dr. Raynor: an 8-minute video']];
+    { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video'], ['acl', 'ACL tears and surgery', 'explained by Dr. Raynor: a 6-minute video']];
       TALKS.forEach(([slug, name, sub]) => {
         const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'talk-' + slug; a.href = '/watch/' + slug; a.style.color = 'inherit'; a.style.textDecoration = 'none';
         a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="16" width="92" height="68" rx="12" fill="var(--bone)" stroke="var(--ink)" stroke-width="4"/><path d="M50 34 L50 66 L78 50 Z" fill="var(--ink)"/></svg>');
