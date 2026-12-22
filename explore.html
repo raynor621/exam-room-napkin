@@ -8352,7 +8352,7 @@ three/build/three.module.js:
       const b = document.createElement('b'); b.textContent = 'Your Shoulder MRI Explained'; const sm = document.createElement('small'); sm.textContent = 'reading the report: partial and full-thickness tears';
       a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }
     /* Talk videos (v0.96): his clinic talk on camera, on its own page (watch.html at /watch/<slug>). One tile each; the staff start it for a patient who already knows the diagnosis. v0.98: the tiles sit behind the staff button on the main screen, not in the Knee and Shoulder groups */
-    { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video'], ['acl', 'ACL tears and surgery', 'explained by Dr. Raynor: a 6-minute video']];
+    { const TALKS = [['rotator-cuff', 'Rotator cuff tears', 'explained by Dr. Raynor: a 7-minute video'], ['acl', 'ACL tears and surgery', 'explained by Dr. Raynor: a 6-minute video'], ['meniscus', 'Meniscus tears', 'explained by Dr. Raynor: a 5-minute video']];
       TALKS.forEach(([slug, name, sub]) => {
         const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'talk-' + slug; a.href = '/watch/' + slug; a.style.color = 'inherit'; a.style.textDecoration = 'none';
         a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="16" width="92" height="68" rx="12" fill="var(--bone)" stroke="var(--ink)" stroke-width="4"/><path d="M50 34 L50 66 L78 50 Z" fill="var(--ink)"/></svg>');
@@ -8387,7 +8387,7 @@ three/build/three.module.js:
         { key: 'shoulder', name: 'Shoulder', sub: 'pain, rotator cuff, MRI, dislocations', icon: 'shoulder', items: ['shoulder', 'instability', 'shoulder-mri'] },
         { key: 'postop', name: 'Post-op', sub: 'recovery after surgery', icon: null, items: ROADMAPS.map(r => 'road-' + r[0]) }];
       /* v0.98: the talk videos are not in the click-through; the staff button on the main screen opens them */
-      const STAFF = { key: 'staff', name: 'Videos from Dr. Raynor', items: ['talk-rotator-cuff', 'talk-acl'] };
+      const STAFF = { key: 'staff', name: 'Videos from Dr. Raynor', items: ['talk-rotator-cuff', 'talk-acl', 'talk-meniscus'] };
       const staffRow = $('.js-pt-staff', views.explore); let staffTimer = 0;
       const RENAME = { acl: 'ACL tear' };
       const mk = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
