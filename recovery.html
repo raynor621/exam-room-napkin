@@ -2728,7 +2728,11 @@ html.inapp .backbar { display: block; }
       const keys = Object.keys(b.var), L = R.varLabels || {};
       const card = k => '<div class="choice"><h4>' + esc(L[k] || k) + '</h4>' + list('ul', b.var[k]) + '</div>';
       const note = R.varNote ? '<p class="ptnote">' + R.varNote + '</p>' : '';
-      if (PLAN && b.var[PLAN]) return '<div class="choices mine"><div class="choice yours"><span class="yours-tag">Your plan</span><h4>' + esc((R.planLabels || {})[PLAN] || L[PLAN]) + '</h4>' + list('ul', b.var[PLAN]) + '</div>' + note + '</div>';
+      if (PLAN && b.var[PLAN]) {
+        const others = keys.filter(k => k !== PLAN);  // v1.15: the other versions stay one tap away, in case the link named the wrong one
+        return '<div class="choices mine"><div class="choice yours"><span class="yours-tag">Your plan</span><h4>' + esc((R.planLabels || {})[PLAN] || L[PLAN]) + '</h4>' + list('ul', b.var[PLAN]) + '</div>' + note +
+          (others.length ? '<details class="more others"><summary>' + esc(R.varOther || 'Not your version? See the others') + '</summary><div class="more-in">' + others.map(card).join('') + '</div></details>' : '') + '</div>';
+      }
       const rest = keys.slice(1);
       return '<div class="choices">' + card(keys[0]) +
         (rest.length ? '<details class="more"><summary>' + esc(R.varMore || 'See the other versions') + '</summary><div class="more-in">' + rest.map(card).join('') + '</div></details>' : '') + note + '</div>';
@@ -2922,7 +2926,7 @@ html.inapp .backbar { display: block; }
   toggle.addEventListener('click', () => { const open = !details.every(d => d.open); details.forEach(d => d.open = open); syncToggle(); });
   details.forEach(d => d.addEventListener('toggle', syncToggle));
 
-  window.addEventListener('beforeprint', () => { details.forEach(d => d.open = true); document.querySelectorAll('details.more').forEach(d => d.open = true); });
+  window.addEventListener('beforeprint', () => { details.forEach(d => d.open = true); document.querySelectorAll('details.more:not(.others)').forEach(d => d.open = true); });
   window.addEventListener('resize', () => { if (input.value && $('you').classList.contains('on')) show(input.value, { keepOpen: true }); });
 
   // deep links: /recovery/acl#date=YYYY-MM-DD (the post-op email; a fragment never reaches the server) or ?date=YYYY-MM-DD, or #stage-run
