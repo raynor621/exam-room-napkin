@@ -13,6 +13,8 @@
 <title>Kneecap dislocation · Clinic Diagrams</title>
 <!--
   Kneecap dislocation (patellar instability and MPFL reconstruction), first built as a mockup 10/12/2026, shipped as v0.69 10/16/2026.
+  v1.19 (12/27): the narrated film (YouTube I2KzxmVWtso) at the end of the Recovery card in While You Wait; eight loops recut from
+  the film's Cut v0.18 clips, step 4 on the new back-in3 (tools/apply_v119.py, tools/kneecap-steps/make_clips_v119.sh).
   v0.75.1 (10/18, Brett): his own Next in the same order as While You Wait, keeping Old way vs now (before the MPFL steps), Sits high
   (before The decision) and How it tracks (after the tubercle move).
   v0.75 (10/18, Brett's notes from clinic): the front drawn like a real knee (quad tendon with VMO and VL, a broad patellar tendon, a
@@ -125,6 +127,13 @@ html:not(.left) .stage.film video { transform: scaleX(-1); }   /* the films show
 .cal div { border: 2px solid var(--navy); border-radius: 12px; padding: 10px 12px; font-size: 16px; }
 .cal div b { display: block; font-size: 20px; color: var(--navy); }
 @media (max-width: 760px) { .cal { grid-template-columns: 1fr 1fr; } }
+/* v1.19: the surgery film at the end of the Recovery card (While You Wait only) */
+.film-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 12px; }
+.film-go span { font-size: 15px; color: var(--ink-soft); }
+.film-sub { margin: 0 0 10px; font-size: 15px; color: var(--ink-soft); }
+.film-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0e1a2e; border-radius: 14px; overflow: hidden; }
+.film-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.film-nav { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
 
 .chips { display: flex; flex-direction: column; gap: 8px; padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -474,7 +483,7 @@ svg.drawing .scene.on { display: inline; }
       set: { tro: 'normal', pat: 'out', tear: true, path: true },
       cue: 'In order for it to get that far, you have to tear your MPFL. It is the thickening of the ligaments on the inside. It can’t travel that far otherwise, so it tears. It has to, for it to dislocate.',
       pt: 'To travel that far, the kneecap has to tear the MPFL, the medial patellofemoral ligament, the main ligament holding it on the inside.' },
-    { id: 'backin', n: '4', label: 'Back in', title: 'It comes out and it comes back in', scene: 'groove', clip: 'back-in2',
+    { id: 'backin', n: '4', label: 'Back in', title: 'It comes out and it comes back in', scene: 'groove', clip: 'back-in3',
       set: { tro: 'normal', pat: 'normal', tear: true, bruise: true, anim: 'backin' },
       cue: 'For a first-time dislocator, it comes out and it comes back in. The kneecap bumps the thigh bone on the way, so the MRI shows a bruise on each one, a little map of what happened.',
       pt: 'Most of the time it pops straight back in. On the way, the kneecap bumps the thigh bone, which leaves a bruise on each bone on the MRI.' },
@@ -591,6 +600,26 @@ svg.drawing .scene.on { display: inline; }
       <p>Most high school kids miss about five days of school. Operate on a Thursday, back at a desk on crutches by the next Tuesday or Wednesday.</p>`,
     qr: () => `<h2>Take it home</h2><p class="sub">Point your phone camera at the code to go through this again at home, with the same pictures.</p><div class="js-qr" style="width:180px;height:180px;margin:12px auto;background:#fff;padding:8px;border-radius:12px;box-sizing:content-box"></div><p class="url" style="text-align:center;font-weight:600">exam-room-napkin.vercel.app/learn/kneecap</p><p class="src">More to read: brettraynormd.com/patellar-instability and brettraynormd.com/mpfl-reconstruction</p>`,
   };
+  // v1.19: the narrated film on YouTube, offered at the end of the Recovery card in While You Wait. start = where the operation begins (1:28).
+  const END_VIDEO = { id: 'I2KzxmVWtso', start: 88, label: 'Watch how I do the surgery', sub: 'MPFL reconstruction, narrated by Dr. Raynor (about 3 minutes)' };
+  function filmEnd(box) {
+    const V = END_VIDEO; if (!V || !patient || embedded) return;
+    const go = document.createElement('p'); go.className = 'film-go js-film-go';
+    go.innerHTML = '<button type="button" class="chip primary js-film-play"></button><span></span>';
+    go.querySelector('button').textContent = '\u25B6 ' + V.label; go.querySelector('span').textContent = V.sub;
+    const h = box.querySelector('h2'); box.insertBefore(go, h ? h.nextSibling : box.firstChild);
+    go.querySelector('button').addEventListener('click', (ev) => {
+      ev.stopPropagation();   // the stage's own tap handler would start the loop again
+      box.innerHTML = '<h2></h2><p class="film-sub"></p><div class="film-frame js-film-frame"></div><p class="film-nav"><button type="button" class="chip js-film-back">\u25C0 Recovery</button><button type="button" class="chip js-card-close">Close \u2715</button></p>';
+      box.querySelector('h2').textContent = V.label; box.querySelector('.film-sub').textContent = V.sub;
+      const f = document.createElement('iframe'); f.title = V.sub; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + V.id + '?start=' + V.start + '&autoplay=1&rel=0&playsinline=1&modestbranding=1';
+      box.querySelector('.js-film-frame').appendChild(f); box.scrollTop = 0; video.pause();
+      box.querySelector('.js-film-back').addEventListener('click', (e) => { e.stopPropagation(); showCard('recovery'); const p = video.play(); if (p && p.catch) p.catch(() => {}); });
+      box.querySelector('.js-card-close').addEventListener('click', (e) => { e.stopPropagation(); showCard(null); const p = video.play(); if (p && p.catch) p.catch(() => {}); });
+    });
+  }
   // the take-home QR (the library loads on first use; offline, the typed address stands in)
   function makeQR(el, url) {
     const draw = () => { try { new QRCode(el, { text: url, width: 180, height: 180, colorDark: '#14325c', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); } catch (e) { fail(); } };
@@ -786,6 +815,7 @@ svg.drawing .scene.on { display: inline; }
     card.innerHTML = CARDS[name]() + '<p style="text-align:right;margin:10px 0 0"><button class="chip js-card-close">Close ✕</button></p>'; card.hidden = false;
     $('.js-card-close', card).addEventListener('click', () => showCard(null));
     if (name === 'qr') makeQR($('.js-qr', card), 'https://exam-room-napkin.vercel.app/learn/kneecap');
+    if (name === 'recovery') filmEnd(card);
     $$('.js-card-btn').forEach((b) => b.classList.toggle('on', b.dataset.card === name));
   }
 
