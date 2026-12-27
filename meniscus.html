@@ -222,6 +222,7 @@ video.js-preload { display: none !important; }
     <p class="pt-eyebrow">All done</p>
     <h1>Thanks for looking through it</h1>
     <div class="pt-video js-watch" hidden><h2 class="js-watch-h"></h2><p class="pt-video-sub js-watch-sub"></p><div class="pt-video-frame js-watch-frame"></div></div>
+    <div class="pt-video js-watch2" hidden><h2 class="js-watch2-h"></h2><p class="pt-video-sub js-watch2-sub"></p><div class="pt-video-frame js-watch2-frame"></div></div>
     <p class="pt-lead k-only">I’ll be in shortly. A few things to think about before I get there, so we can make the most of our time together:</p>
     <p class="pt-lead e-only">If you’re coming in to see me, a few things to think about before your visit, so we can make the most of our time together:</p>
     <div class="pt-roadmap">
@@ -506,7 +507,8 @@ video.js-preload { display: none !important; }
   };
 
   /* the film slot on the closing page: empty until Brett's narrated meniscus films are published (his call, 10/21/2026) */
-  const END_VIDEO = { id: 'TuBdQyCTB_Q', label: 'Meniscus root tears: how I repair one', sub: 'A short film narrated by Dr. Raynor. A root tear is one kind of meniscus tear, so this may not apply to you.' };   /* e.g. { id: 'YOUTUBE_ID', label: 'Watch how I do the surgery', sub: 'Meniscus tear surgery, narrated by Dr. Raynor' } */
+  const END_VIDEO = { id: 'n7wfOAJovdA', label: 'Meniscus tears: the types, and which ones need surgery', sub: 'A short film narrated by Dr. Raynor.' };
+  const END_VIDEO2 = { id: 'TuBdQyCTB_Q', label: 'Meniscus root tears: how I repair one', sub: 'A short film narrated by Dr. Raynor. A root tear is one kind of meniscus tear, so this may not apply to you.' };   /* e.g. { id: 'YOUTUBE_ID', label: 'Watch how I do the surgery', sub: 'Meniscus tear surgery, narrated by Dr. Raynor' } */
 
   const S = { step: -1, side: 'R', screen: 'welcome' };   /* screen: welcome | steps | end */
   const stage = $('.js-stage'), video = $('.js-video'), pre = $('.js-preload'), card = $('.js-card'), cover = $('.js-cover');
@@ -534,17 +536,20 @@ video.js-preload { display: none !important; }
     cover.hidden = screen === 'steps';
     $('.js-welcome').hidden = screen !== 'welcome';
     $('.js-end').hidden = screen !== 'end';
-    const box = $('.js-watch-frame');
-    if (screen === 'end' && END_VIDEO && !box.querySelector('iframe')) {
-      const f = document.createElement('iframe'); f.title = END_VIDEO.sub || END_VIDEO.label;
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.src = 'https://www.youtube-nocookie.com/embed/' + END_VIDEO.id + '?rel=0&playsinline=1&modestbranding=1'; box.appendChild(f);
-    } else if (screen !== 'end') box.innerHTML = '';
+    [[END_VIDEO, '.js-watch-frame'], [END_VIDEO2, '.js-watch2-frame']].forEach(([V, sel]) => {
+      const box = $(sel);
+      if (screen === 'end' && V && !box.querySelector('iframe')) {
+        const f = document.createElement('iframe'); f.title = V.label;
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + V.id + '?rel=0&playsinline=1&modestbranding=1'; box.appendChild(f);
+      } else if (screen !== 'end') box.innerHTML = '';
+    });
     if (screen === 'steps') { if (list) play(); } else video.pause();
     cover.scrollTop = 0;
     idle();
   }
   if (END_VIDEO) { $('.js-watch').hidden = false; $('.js-watch-h').textContent = END_VIDEO.label; $('.js-watch-sub').textContent = END_VIDEO.sub; }
+  if (END_VIDEO2) { $('.js-watch2').hidden = false; $('.js-watch2-h').textContent = END_VIDEO2.label; $('.js-watch2-sub').textContent = END_VIDEO2.sub; }
 
   function render() {
     const s = STEPS[S.step];
