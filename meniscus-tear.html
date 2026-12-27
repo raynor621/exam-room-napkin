@@ -254,9 +254,9 @@ html:not(.left) .picker .pic { transform: scaleX(-1); }
     { part: 'repair', label: 'Root repair', title: 'Root repair', clip: ['root_repair-a', 'root_repair-b', 'root_repair-c'],
       cue: 'It’s all done with a camera, through two little poke holes and a third small one. I roughen up the bone where the root attached, so it has a spot to heal. Then I drill a small tunnel that comes out right in the middle of that spot. Two stitches go through the root and down the tunnel, and a little all-suture anchor tacks it down and holds it right up against the bone.' },
     { part: 'repair', label: 'After a repair', title: 'What a repair means for you', clip: ['fiberstitch-b'], card: 'repair',
-      cue: 'If it’s one or two stitches, not much changes. With more stitches, you still put your weight on it, but you walk like a pirate, with your leg straight, for six weeks. You’re not running or playing golf for about four months.' },
+      cue: 'With a repair you walk like a pirate, with your leg straight in a brace, for six weeks. Either all your weight on it from the start, or half your weight on crutches for the first three weeks. You bend it to ninety for the first two weeks, then all the way. You’re not running or playing golf for about four months.' },
     { part: 'repair', label: 'After a root repair', title: 'What a root repair means for you', clip: ['root_repair-c'], card: 'rootrecovery',
-      cue: 'This is the one tear where stepping on it wants to pull it apart, so you’re on crutches with your toe down, but not your weight, for six weeks. You bend it right away. At three months it’s mostly healed and you start strengthening. Most people are doing everything by about four months and feel great at six.' },
+      cue: 'A root tear, or a radial tear, is where stepping on it wants to pull it apart, so you’re on crutches with your toe down, but not your weight, for six weeks. You bend it right away. At three months it’s mostly healed and you start strengthening. Most people are doing everything by about four months and feel great at six.' },
     { part: 'repair', label: 'If it doesn’t heal', title: 'If a repair doesn’t heal', clip: ['fiberstitch-b'],
       cue: 'Sometimes a repair doesn’t heal, because the meniscus doesn’t have a great blood supply to begin with. If that happens, we can go back and trim it.' },
     { part: 'repair', label: 'With an ACL', title: 'If your ACL is torn too', clip: ['insideout-b'], card: 'acl',
@@ -273,11 +273,11 @@ html:not(.left) .picker .pic { transform: scaleX(-1); }
       <div><b>3 to 4 weeks</b>Feeling pretty good.</div>
       <div><b>2 to 3 months</b>Feeling really good.</div></div>`,
     repair: () => `<h2>After a repair</h2><div class="cal">
-      <div><b>1 or 2 stitches</b>Not much changes.</div>
-      <div><b>More stitches: 6 weeks</b>Weight on it, but the pirate walk, leg straight.</div>
+      <div><b>6 weeks</b>The pirate walk: leg straight in a brace. All your weight, or half your weight on crutches for the first 3 weeks.</div>
+      <div><b>0 to 90°</b>Bending for the first 2 weeks, then all the way.</div>
       <div><b>About 4 months</b>Running and golf.</div></div>
       <p class="src">The full roadmap: exam-room-napkin.vercel.app/recovery/meniscus</p>`,
-    rootrecovery: () => `<h2>After a root repair</h2><div class="cal">
+    rootrecovery: () => `<h2>After a root or radial repair</h2><div class="cal">
       <div><b>6 weeks</b>Crutches, toe down, no weight. Bending from day one.</div>
       <div><b>3 months</b>Mostly healed. Strengthening starts.</div>
       <div><b>4 to 6 months</b>Doing everything by about four months, feeling great at six.</div></div>`,

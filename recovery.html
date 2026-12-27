@@ -190,15 +190,15 @@ html.inapp .backbar { display: block; }
       "none": "No meniscus repair, or a small repair (one or two stitches)",
       "repair": "Larger meniscus repair (more than two stitches), most of the time",
       "pwb": "Larger meniscus repair that needs extra protection (Dr. Raynor decides this during surgery)",
-      "root": "Meniscus root repair (uncommon, under 2 in 100 cases)"
+      "root": "Meniscus root repair or radial repair (uncommon)"
     },
     "planLabels": {
       "none": "No meniscus repair, or a small repair (one or two stitches)",
       "repair": "Larger meniscus repair (full weight, brace locked straight)",
       "pwb": "Larger meniscus repair with extra protection (half weight for 3 weeks)",
-      "root": "Meniscus root repair (toe-touch weight for 6 weeks)"
+      "root": "Meniscus root repair or radial repair (toe-touch weight for 6 weeks)"
     },
-    "varMore": "If your meniscus needed a larger repair or a root repair",
+    "varMore": "If your meniscus needed a larger repair, or a root or radial repair",
     "varNote": "<b>Check your physical therapy protocol to confirm your weight-bearing status.</b> If it differs from what you see here, follow your protocol and call our office with any questions.",
     "stages": [
       {
@@ -243,11 +243,11 @@ html.inapp .backbar { display: block; }
             "pwb": ["Half your weight on the leg (50% partial weight bearing) on crutches, with the brace locked straight, for the first 3 weeks. This protects a larger meniscus repair.",
                     "You still bend the knee in physical therapy, limited to 90 degrees for the first 2 weeks, then working toward full motion.",
                     "Keep the brace on whenever you are up and walking, and unlock it only in therapy."],
-            "root": ["Toe-touch weight bearing on crutches for the first 6 weeks: the foot rests on the ground for balance, but the leg carries no real weight. This protects the root repair.",
+            "root": ["Toe-touch weight bearing on crutches for the first 6 weeks: the foot rests on the ground for balance, but the leg carries no real weight. This protects the repair.",
                      "Wear your brace whenever you are up and walking.",
                      "You still bend the knee in physical therapy, within the limits on your protocol."]
           }},
-          {"generic": true, "p": "<b>How you walk for the first 6 weeks depends on your meniscus.</b> If it was not torn, or the tear was trimmed, or it needed only a small repair, you put full weight on the leg from day one. A larger repair, or a root repair, is protected for 6 weeks. Your post-op instructions say which one applies to you. After 6 weeks the roadmap is the same for everyone."},
+          {"generic": true, "p": "<b>How you walk for the first 6 weeks depends on your meniscus.</b> If it was not torn, or the tear was trimmed, or it needed only a small repair, you put full weight on the leg from day one. A larger repair, or a root or radial repair, is protected for 6 weeks. Your post-op instructions say which one applies to you. After 6 weeks the roadmap is the same for everyone."},
           {"h": "Swelling and pain"},
           {"ul": [
             "Ice and elevate several times a day.",
@@ -406,11 +406,12 @@ html.inapp .backbar { display: block; }
       "How protected those first six weeks are depends on your repair. The Protect and Walk stages below spell out each case, and your post-op instructions say which one applies to you. After six weeks the roadmap is the same for everyone. Your physical therapist and our team will tell you when you're ready for each step."
     ],
     "varLabels": {
-      "small": "Small repair (one or two stitches)",
-      "wbat": "Larger repair (more than two stitches), most of the time",
-      "pwb": "Larger repair that needs extra protection (Dr. Raynor decides this during surgery)",
-      "root": "Root repair (the back of the meniscus reattached to the bone)"
+      "pwb": "Half weight for 3 weeks, then full weight, with the brace locked straight",
+      "wbat": "Full weight from the start, with the brace locked straight for 6 weeks",
+      "root": "Root repair or radial repair: toe-touch weight for 6 weeks"
     },
+    "varMore": "See the other two versions",
+    "varNote": "<b>Check your physical therapy protocol to confirm your weight-bearing status.</b> If it differs from what you see here, follow your protocol and call our office with any questions.",
     "last": "This is the last stage. Your sport test with your physical therapist is what clears you for cutting and pivoting sports.",
     "done": "You are past the usual six-month mark. Once you pass your sport test and we clear you, you're back with no restrictions.",
     "stages": [
@@ -422,6 +423,11 @@ html.inapp .backbar { display: block; }
         "start": 0,
         "end": 14,
         "glance": "Home the same day; how you walk depends on your repair; PT starts within days",
+        "glanceBy": {
+          "pwb": "Home the same day; half weight on crutches with the brace locked straight; PT starts within days",
+          "wbat": "Home the same day; full weight with the brace locked straight; PT starts within days",
+          "root": "Home the same day; toe-touch weight on crutches with the brace locked straight; PT starts within days"
+        },
         "body": [
           {
             "p": "<b>Surgery day.</b> Meniscus repair is outpatient arthroscopic surgery: you go home the same day. You are asleep for the operation, which usually takes about 20 to 30 minutes. The repair is done through small poke holes. Occasionally a larger tear needs one extra small incision on the side of the knee, and we usually know that ahead of time. Plan for someone to drive you home and stay with you the first night."
@@ -431,29 +437,25 @@ html.inapp .backbar { display: block; }
           },
           {
             "var": {
-              "small": [
-                "Treat the knee as if the repair weren't there. Put your full weight on the leg from day one; the crutches are for balance for a day or two.",
-                "Bend the knee as tolerated. No brace is needed unless we tell you otherwise."
+              "pwb": [
+                "Half your weight on the leg (50% partial weight bearing) on crutches, with the brace locked straight, for the first 3 weeks. This is a cautious plan; if you accidentally step down with full weight on the straight leg, nothing bad happens.",
+                "You still bend the knee, in physical therapy and when you are sitting, limited to 90 degrees for the first 2 weeks, then working toward full motion.",
+                "Keep the brace on and locked whenever you are up and walking. Unlock it only when you are off your feet or in therapy."
               ],
               "wbat": [
                 "You can put your full weight on the leg from the start, but you walk with the brace locked straight for the first 6 weeks to protect the repair. Dr. Raynor calls this walking like a pirate. The crutches are for balance.",
                 "You still bend the knee, in physical therapy and when you are sitting, limited to 90 degrees for the first 2 weeks, then working toward full motion.",
                 "Keep the brace on and locked whenever you are up and walking. Unlock it only when you are off your feet or in therapy."
               ],
-              "pwb": [
-                "Half your weight on the leg (50% partial weight bearing) on crutches, with the brace locked straight, for the first 3 weeks. This is a cautious plan; if you accidentally step down with full weight on the straight leg, nothing bad happens.",
-                "You still bend the knee, in physical therapy and when you are sitting, limited to 90 degrees for the first 2 weeks, then working toward full motion.",
-                "Keep the brace on and locked whenever you are up and walking. Unlock it only when you are off your feet or in therapy."
-              ],
               "root": [
-                "Toe-touch weight bearing on crutches for the first 6 weeks: the whole foot rests on the ground for balance, about 20 pounds of pressure, but the leg carries none of your body weight. This is the one tear pattern where standing on the leg pulls the repair apart.",
+                "Toe-touch weight bearing on crutches for the first 6 weeks: the whole foot rests on the ground for balance, about 20 pounds of pressure, but the leg carries none of your body weight. With a root or radial tear, standing on the leg pulls the repair apart.",
                 "Wear the brace locked straight whenever you are up and walking.",
                 "You still bend the knee right away, in physical therapy and when you are sitting, limited to 90 degrees for the first 2 weeks, then working toward full motion."
               ]
             }
           },
           {
-            "p": "<b>Why the difference?</b> A tear held with one or two stitches is stable enough to walk on normally. A larger repair is protected by keeping the knee straight when you stand on it, because bending under load squeezes the back of the meniscus. A root repair is protected by keeping your weight off the leg, because body weight pulls on the stitches that hold the root to the bone. These timelines come from studies of how long tissue takes to heal: at 6 weeks it is strong enough to walk on, and at 3 months it is strong enough to load."
+            "p": "<b>Why the difference?</b> Most repairs are protected by keeping the knee straight when you stand on it, because bending under load squeezes the back of the meniscus. Some also start with half your weight on the leg for the first 3 weeks. A root repair or a radial repair is protected by keeping your weight off the leg, because body weight pulls on the stitches that hold it together. Dr. Raynor decides which plan fits your repair during surgery. These timelines come from studies of how long tissue takes to heal: at 6 weeks it is strong enough to walk on, and at 3 months it is strong enough to load."
           },
           {
             "h": "Swelling and pain"
@@ -514,24 +516,25 @@ html.inapp .backbar { display: block; }
         "timing": "Weeks 2 to 6",
         "start": 14,
         "end": 42,
-        "glance": "Bending past 90 after week 2; crutches off once you walk steadily; brace off at 6 weeks (root repairs stay toe-touch until then)",
+        "glance": "Bending past 90 after week 2; crutches off once you walk steadily; brace off at 6 weeks (root and radial repairs stay toe-touch until then)",
+        "glanceBy": {
+          "pwb": "Bending past 90 after week 2; full weight at 3 weeks; brace off at 6 weeks",
+          "wbat": "Bending past 90 after week 2; crutches off once you walk steadily; brace off at 6 weeks",
+          "root": "Bending past 90 after week 2; toe-touch weight through week 6, then weight bearing starts"
+        },
         "body": [
           {
             "h": "Getting around"
           },
           {
             "var": {
-              "small": [
-                "Most patients are off the crutches within the first week or two and walking normally by week 3 to 4.",
-                "Keep working on a straight knee and a strong quad. Those decide how normal you look walking."
-              ],
-              "wbat": [
-                "Full weight on the leg with the brace locked straight through week 6. Most patients drop the crutches once they walk steadily in the brace.",
+              "pwb": [
+                "At 3 weeks you move from half weight to full weight on the leg, still with the brace locked straight, through week 6. Most patients drop the crutches once they walk steadily in the brace.",
                 "After week 2 you can bend past 90 degrees. The brace stays locked only while you are up and walking.",
                 "At 6 weeks the brace comes off and you start walking with a bending knee. Expect a week or two to find a normal stride again."
               ],
-              "pwb": [
-                "At 3 weeks you move from half weight to full weight on the leg, still with the brace locked straight, through week 6. Most patients drop the crutches once they walk steadily in the brace.",
+              "wbat": [
+                "Full weight on the leg with the brace locked straight through week 6. Most patients drop the crutches once they walk steadily in the brace.",
                 "After week 2 you can bend past 90 degrees. The brace stays locked only while you are up and walking.",
                 "At 6 weeks the brace comes off and you start walking with a bending knee. Expect a week or two to find a normal stride again."
               ],
@@ -555,7 +558,7 @@ html.inapp .backbar { display: block; }
           },
           {
             "ul": [
-              "<b>Driving:</b> once you can put full weight on the leg without crutches and are no longer taking prescription pain medication. For a right knee with a larger repair, that is usually about 6 weeks. For a left knee and an automatic car, it is often much sooner. Practice in an empty parking lot first.",
+              "<b>Driving:</b> once you can put full weight on the leg without crutches and are no longer taking prescription pain medication. For a right knee, that is usually about 6 weeks. For a left knee and an automatic car, it is often much sooner. Practice in an empty parking lot first.",
               "<b>School and work:</b> return as soon as you feel able, as long as you can follow your restrictions. Desk work often comes back within the first week or two. Jobs on your feet wait until you are walking without crutches.",
               "<b>Out-of-town patients:</b> plan to stay in the Dallas area for at least 2 weeks after surgery, and sometimes up to 6 weeks depending on the operation. Dr. Raynor will tell you when you are independent enough to travel home and continue PT there.",
               "<b>Water:</b> once the incisions are fully sealed (usually about 4 weeks), you can get into a pool or hot tub."
