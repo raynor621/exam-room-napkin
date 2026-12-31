@@ -29,6 +29,18 @@
   ],
   "rewrites": [
     {
+      "source": "/mri/shoulder",
+      "destination": "/mri.html"
+    },
+    {
+      "source": "/mri/knee",
+      "destination": "/mri.html"
+    },
+    {
+      "source": "/mri",
+      "destination": "/mri.html"
+    },
+    {
       "source": "/grafts",
       "destination": "/grafts.html"
     },
