@@ -8366,7 +8366,7 @@ three/build/three.module.js:
         a.appendChild(b); a.appendChild(sm); tiles.appendChild(a); }); }
     /* Scrollable MRI (v1.27): its own page (mri.html at /mri/<joint>); the staff start it for a patient who is back to go over an MRI */
     { const src = $('.tile[data-go="mri"]', views.home);
-      [['knee', 'Scroll through a knee MRI', 'healthy, ACL tear, meniscus tears'], ['shoulder', 'Scroll through a shoulder MRI', 'healthy, rotator cuff tears']].forEach(([slug, name, sub]) => {
+      [['knee', 'Scroll through a knee MRI', 'healthy, ACL, meniscus, cartilage'], ['shoulder', 'Scroll through a shoulder MRI', 'healthy, rotator cuff, labrum']].forEach(([slug, name, sub]) => {
         const a = document.createElement('a'); a.className = 'tile'; a.dataset.pt = 'mri-' + slug; a.href = '/mri/' + slug; a.style.color = 'inherit'; a.style.textDecoration = 'none';
         if (src && $('svg', src)) a.appendChild($('svg', src).cloneNode(true));
         const b = document.createElement('b'); b.textContent = name; const sm = document.createElement('small'); sm.textContent = sub;
